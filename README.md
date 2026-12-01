@@ -494,7 +494,7 @@ Todas estão em [scripts/dml/regras_de_negocio.sql](scripts/dml/regras_de_negoci
 |---|----------|--------------|--------------|
 | 1 | Qual foi a receita da academia em cada mês? | CTE, agregação | `IX_Pagamento_status_data` |
 | 2 | Quais alunos têm mensalidades em aberto e quanto cada um deve? | JOIN, subconsulta, agregação | `IX_Pagamento_status_data`, `IX_Pagamento_assinatura` |
-| 3 | Qual o ranking das modalidades com mais presenças no período? | JOIN, função de janela (`RANK`) | `IX_Aula_data_horario`, `IX_Presenca_aula` |
+| 3 | Qual o ranking das modalidades com mais presenças no período? | JOIN, função de janela (`RANK`) | `IX_Presenca_aula`, `IX_Aula_modalidade` |
 | 4 | Qual a avaliação física mais recente de cada aluno e o IMC dele? | CTE, função de janela (`ROW_NUMBER`), **função** `fn_CalcularIMC` | `IX_Avaliacao_aluno_data` |
 | 5 | Quais alunos têm assinatura ativa vencendo em um período (para renovação)? | **Stored procedure** `sp_AssinaturasVencendo`, JOIN | `IX_Assinatura_status_datafim` |
 | 6 | Quais aulas estão com ocupação abaixo da média e quantas vagas ficam sem uso? | CTE, LEFT JOIN, subconsulta (validada pelo **trigger**) | `IX_Aula_data_horario`, `IX_Presenca_aula` |
