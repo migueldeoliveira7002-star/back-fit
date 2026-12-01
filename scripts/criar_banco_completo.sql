@@ -1,7 +1,8 @@
 create database Academia
-
+GO
 use Academia 
-
+GO
+    
 CREATE TABLE Aluno (
     id_aluno        INT IDENTITY(1,1) NOT NULL,
     nome            VARCHAR(100) NOT NULL,
