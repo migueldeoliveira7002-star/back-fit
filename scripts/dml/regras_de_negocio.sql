@@ -51,7 +51,6 @@ USE Academia;
 GO
 
 --- as datas abaixo sao as das aulas do insert into aula: da primeira aula ate a ultima
---- se mudar os dados, troque as datas para o periodo que voce quer analisar
 DECLARE @inicio DATE = '2026-11-02', @fim DATE = '2026-11-21';
 
 SELECT m.nome AS modalidade,
