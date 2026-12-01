@@ -1,8 +1,6 @@
-﻿CREATE DATABASE Academia;
-GO
+create database Academia
 
-USE Academia;
-GO
+use Academia 
 
 CREATE TABLE Aluno (
     id_aluno        INT IDENTITY(1,1) NOT NULL,
@@ -851,3 +849,6 @@ INSERT INTO Item_Treino (id_treino, id_exercicio, series, repeticoes, carga) VAL
     (20, 4, 3, 10, 40.00),
     (20, 7, 4, 12, 10.00);
 GO
+
+
+
