@@ -98,7 +98,6 @@ GO
 
 --- se a procedure ja existir, ela e apagada antes de ser criada de novo
 --- assim o arquivo pode ser executado quantas vezes quiser sem dar erro
---- (a mesma procedure tambem esta em scripts/ddl/procedimentos-armazenados)
 DROP PROCEDURE IF EXISTS dbo.sp_AssinaturasVencendo;
 GO
 
@@ -122,7 +121,7 @@ BEGIN
 END;
 GO
 
---- as datas abaixo foram escolhidas olhando o insert into assinatura, troque para consultar outro periodo
+--- as datas abaixo foram escolhidas olhando o insert into assinatura
 EXEC dbo.sp_AssinaturasVencendo '2026-12-01', '2027-12-31';   --- todas as assinaturas ativas, sao nove
 EXEC dbo.sp_AssinaturasVencendo '2026-12-01', '2026-12-31';   --- so dezembro, aparece uma
 EXEC dbo.sp_AssinaturasVencendo '2027-01-01', '2027-03-31';   --- primeiro trimestre do ano seguinte, aparecem tres
