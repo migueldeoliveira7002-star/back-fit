@@ -37,7 +37,7 @@ back-fit/
 │   │   ├── indices/               # 16 índices non clustered
 │   │   ├── funcoes/               # fn_CalcularIMC
 │   │   ├── gatilhos/              # tr_presenca_validar
-│   │   └── procedimentos-armazenados/  # pr_criar_assinatura
+│   │   └── procedimentos-armazenados/  # pr_criar_assinatura, sp_AssinaturasVencendo
 │   └── dml/
 │       ├── popula_tabelas.sql     # Carga de dados de exemplo
 │       └── regras_de_negocio.sql  # As 6 perguntas de negócio

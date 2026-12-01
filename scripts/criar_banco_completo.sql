@@ -322,6 +322,32 @@ BEGIN
 END;
 GO
 
+DROP PROCEDURE IF EXISTS dbo.sp_AssinaturasVencendo;
+GO
+
+-- lista as assinaturas ativas que vencem dentro do periodo informado (pergunta de negocio 5)
+CREATE PROCEDURE dbo.sp_AssinaturasVencendo
+    @data_inicial DATE,
+    @data_final   DATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT a.nome,
+           a.telefone,
+           a.email,
+           p.nome       AS plano,
+           s.valor_mensal,
+           s.data_fim   AS vencimento
+    FROM Assinatura s
+    JOIN Aluno a ON a.id_aluno = s.id_aluno
+    JOIN Plano p ON p.id_plano = s.id_plano
+    WHERE s.status = 'Ativa'
+      AND s.data_fim BETWEEN @data_inicial AND @data_final
+    ORDER BY s.data_fim;
+END;
+GO
+
 USE Academia;
 GO
 
@@ -489,7 +515,7 @@ INSERT INTO Aluno (nome, cpf, email, data_nascimento, telefone, genero, ativo) V
     (N'Ana Beatriz Souza', N'10791931110', N'ana.beatriz.souza@email.com', '1973-06-08', N'48927654321', N'F', 1),
     (N'Bruno Henrique Lima', N'11583862226', N'bruno.henrique.lima@email.com', '1976-11-15', N'48935308642', N'M', 1),
     (N'Camila Ferreira', N'12375793331', N'camila.ferreira@email.com', '1979-04-22', N'48942962963', N'F', 1),
-    (N'Daniel Oliveira', N'13167724463', N'daniel.oliveira@email.com', '1982-09-02', N'48950617284', N'M', 0),
+    (N'Daniel Oliveira', N'13167724463', N'daniel.oliveira@email.com', '1982-09-02', N'48950617284', N'M', 1),
     (N'Eduarda Martins', N'13959655525', N'eduarda.martins@email.com', '1985-02-09', N'48958271605', N'F', 1),
     (N'Felipe Rocha', N'14751586610', N'felipe.rocha@email.com', '1988-07-16', N'48965925926', N'M', 1),
     (N'Gabriela Alves', N'15543517742', N'gabriela.alves@email.com', '1991-12-23', N'48973580247', N'F', 1),
@@ -499,7 +525,7 @@ INSERT INTO Aluno (nome, cpf, email, data_nascimento, telefone, genero, ativo) V
     (N'Karina Mendes', N'18711242124', N'karina.mendes@email.com', '2003-08-24', N'48914197531', N'F', 1),
     (N'Lucas Gabriel Pereira', N'19503173230', N'lucas.gabriel.pereira@email.com', '1971-01-04', N'48921851852', N'M', 1),
     (N'Mariana Barbosa', N'20295104325', N'mariana.barbosa@email.com', '1974-06-11', N'48929506173', N'F', 1),
-    (N'Nicolas Cardoso', N'21087035430', N'nicolas.cardoso@email.com', '1977-11-18', N'48937160494', N'M', 0),
+    (N'Nicolas Cardoso', N'21087035430', N'nicolas.cardoso@email.com', '1977-11-18', N'48937160494', N'M', 1),
     (N'Olívia Teixeira', N'21878966502', N'olivia.teixeira@email.com', '1980-04-25', N'48944814815', N'F', 1),
     (N'Paulo Ricardo Gomes', N'22670897690', N'paulo.ricardo.gomes@email.com', '1983-09-05', N'48952469136', N'M', 1),
     (N'Quézia Araújo', N'23462828711', N'quezia.araujo@email.com', '1986-02-12', N'48960123457', N'F', 1),
@@ -709,6 +735,12 @@ INSERT INTO Presenca (id_aluno, id_aula, presente) VALUES
     (18, 2, 0),
     (19, 5, 1),
     (20, 8, 1);
+GO
+
+-- Daniel (4) e Nicolas (14) frequentaram aulas e depois cancelaram a assinatura.
+-- Eles entram como ativos para que as presencas passem pelo trigger tr_presenca_validar
+-- (que bloqueia presenca de aluno inativo) e so agora sao inativados.
+UPDATE Aluno SET ativo = 0 WHERE id_aluno IN (4, 14);
 GO
 
 INSERT INTO Avaliacao_Fisica (id_aluno, id_instrutor, data_avaliacao, peso, altura, percentual_gordura, observacoes) VALUES

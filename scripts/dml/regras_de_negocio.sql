@@ -1,6 +1,6 @@
 --- regra de negocio 1: receita de cada mes.
 --- para que serve: o dono da academia usa para acompanhar o faturamento mes a mes.
---- regra: so conta o pagamento que esta com status pago pendente e atrasado ainda nao entrou dinheiro.
+--- regra: so conta o pagamento com status pago, porque pendente e atrasado ainda nao entraram no caixa.
 USE Academia;
 GO
 WITH receita_mensal AS (
@@ -50,7 +50,9 @@ GO
 USE Academia;
 GO
 
-DECLARE @inicio DATE = '2026-11-01', @fim DATE = '2026-11-30';
+--- as datas abaixo sao as das aulas do insert into aula: da primeira aula ate a ultima
+--- se mudar os dados, troque as datas para o periodo que voce quer analisar
+DECLARE @inicio DATE = '2026-11-02', @fim DATE = '2026-11-21';
 
 SELECT m.nome AS modalidade,
        COUNT(*) AS presencas,
@@ -95,6 +97,12 @@ GO
 USE Academia;
 GO
 
+--- se a procedure ja existir, ela e apagada antes de ser criada de novo
+--- assim o arquivo pode ser executado quantas vezes quiser sem dar erro
+--- (a mesma procedure tambem esta em scripts/ddl/procedimentos-armazenados)
+DROP PROCEDURE IF EXISTS dbo.sp_AssinaturasVencendo;
+GO
+
 CREATE PROCEDURE dbo.sp_AssinaturasVencendo
     @data_inicial DATE,
     @data_final   DATE
@@ -115,19 +123,22 @@ BEGIN
 END;
 GO
 
-EXEC dbo.sp_AssinaturasVencendo '2026-12-01', '2027-02-28';   --- varias assinaturas vencendo
-EXEC dbo.sp_AssinaturasVencendo '2026-12-01', '2026-12-31';   --- so uma assinatura vencendo
+--- as datas abaixo foram escolhidas olhando o insert into assinatura, troque para consultar outro periodo
+EXEC dbo.sp_AssinaturasVencendo '2026-12-01', '2027-12-31';   --- todas as assinaturas ativas, sao nove
+EXEC dbo.sp_AssinaturasVencendo '2026-12-01', '2026-12-31';   --- so dezembro, aparece uma
+EXEC dbo.sp_AssinaturasVencendo '2027-01-01', '2027-03-31';   --- primeiro trimestre do ano seguinte, aparecem tres
 GO
 
 --- regra de negocio 6: aulas com ocupacao abaixo da media.
 --- pergunta: quais aulas estao com ocupacao abaixo da media da academia e quantas vagas ficam sem uso?
 --- para que serve: a gestao usa para remanejar horarios com pouca procura, por exemplo juntar duas turmas ou trocar o horario de uma aula.
 --- regra: ocupacao e o numero de presencas confirmadas dividido pela capacidade da aula, em percentual, aparece so quem esta abaixo da media de todas as aulas do periodo
---- o trigger trg_presenca_capacidade nao deixa passar da capacidade, entao as vagas sem uso nunca ficam negativas.
+--- o trigger tr_presenca_validar nao deixa passar da capacidade, entao as vagas sem uso nunca ficam negativas.
 USE Academia;
 GO
 
-DECLARE @inicio DATE = '2026-11-01', @fim DATE = '2026-11-30';
+--- as datas abaixo sao as das aulas do insert into aula: da primeira aula ate a ultima
+DECLARE @inicio DATE = '2026-11-02', @fim DATE = '2026-11-21';
 
 WITH ocupacao AS (
     SELECT au.id_aula, au.data_aula, au.horario,
