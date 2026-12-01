@@ -10,11 +10,11 @@ O projeto modela o banco de dados de uma academia, tema **Assinatura para academ
 
 | Nome | GitHub |
 |------|--------|
-| Gabriel Piazza Brembati  | [@usuario1](https://github.com/gabrielbrembati-design) |
-| Miguel de Oliveira       | [@usuario2](https://github.com/migueldeoliveira7002-star) |
-| Pietro Medeiros Pizzetti | [@usuario3](https://github.com/pizzettipietro) |
-| Thiago Herther           | [@usuario4](https://github.com/ta41327-oss) |
-| Vinícius Teixeira Tuxen  | [@usuario5](https://github.com/ViniDizel) |
+| Gabriel Piazza Brembati  | [@gabrielbrembati-design](https://github.com/gabrielbrembati-design) |
+| Miguel de Oliveira       | [@migueldeoliveira7002-star](https://github.com/migueldeoliveira7002-star) |
+| Pietro Medeiros Pizzetti | [@pizzettipietro](https://github.com/pizzettipietro) |
+| Thiago Herther           | [@ta41327-oss](https://github.com/ta41327-oss) |
+| Vinícius Teixeira Tuxen  | [@ViniDizel](https://github.com/ViniDizel) |
 
 ---
 
